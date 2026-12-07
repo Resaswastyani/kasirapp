@@ -47,15 +47,19 @@ Aturan hak akses ada di satu tempat: [`src/lib/roles.ts`](src/lib/roles.ts) — 
 
 ## Akun awal
 
-| Role | Username | Password |
-|---|---|---|
-| Super Admin | `superadmin` | `super123` |
-| Owner | `owner` | `owner123` |
-| Manager | `manager` | `manager123` |
-| Kasir 1 | `kasir1` | `kasir123` |
-| Kasir 2 | `kasir2` | `kasir123` |
+`npm run db:setup` membuat lima akun berikut:
 
-> ⚠️ **Segera ganti semua password di atas** setelah login pertama (klik avatar di kanan atas → *Ganti password*).
+| Role | Username |
+|---|---|
+| Super Admin | `superadmin` |
+| Owner | `owner` |
+| Manager | `manager` |
+| Kasir 1 | `kasir1` |
+| Kasir 2 | `kasir2` |
+
+Password awal sengaja tidak dicantumkan di sini; mintalah ke pengelola aplikasi.
+
+> ⚠️ **Segera ganti password setiap akun** setelah login pertama (klik avatar di kanan atas → *Ganti password*).
 
 ---
 
