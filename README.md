@@ -15,10 +15,11 @@ Aplikasi kasir (point of sale) modern untuk toko, dengan tampilan kanvas produk 
 - Kursor "+" oranye dengan info harga & stok saat hover
 - Klik produk: produk terbang ke tengah → judul besar muncul per baris → layar terbelah jadi panel detail (thumbnail zoom, spesifikasi, akordeon, tombol tambah ke keranjang)
 - Panel filter oranye (merek, kategori, kondisi, edisi) dengan jumlah per opsi + pencarian (`/`)
-- Setiap produk punya **barcode (Code 128) dan QR** berisi SKU-nya. Scan dengan pemindai barcode/QR, atau ketik SKU + Enter, untuk langsung menambah ke keranjang
+- Setiap produk punya **barcode (Code 128) dan QR** berisi SKU-nya
+- Tombol **scan**: baca barcode/QR lewat kamera HP/laptop, pakai pemindai barcode USB, atau ketik SKU/nama barang (dengan saran) untuk langsung menambah ke keranjang
 - Keranjang: ubah jumlah, diskon (Rp/%), PPN otomatis, nama pelanggan, catatan
 - Pembayaran tunai (tombol uang pas & nominal cepat, hitung kembalian), QRIS, debit, transfer
-- Struk siap cetak (printer thermal 80 mm)
+- Struk dengan logo KASIRA dan keterangan "barang yang sudah dibeli tidak dapat dikembalikan", dicetak pas selebar kertas thermal 80 mm (panjang halaman mengikuti isi struk)
 - Checkout atomik di database: stok dicek & dikurangi dalam satu transaksi
 
 ### Back-office

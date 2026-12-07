@@ -310,6 +310,17 @@ select.input {
   }
 }
 
+/* Garis pindai kamera */
+.scan-line {
+  top: 8%;
+  animation: scan-line 2.2s ease-in-out infinite alternate;
+}
+@keyframes scan-line {
+  to {
+    top: 92%;
+  }
+}
+
 /* Skeleton */
 .skeleton {
   background: linear-gradient(90deg, rgb(255 255 255 / 0.25), rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.25));

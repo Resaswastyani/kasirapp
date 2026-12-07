@@ -7,6 +7,7 @@ import type { Sale } from '@/lib/types';
 import { dateOnly, METHOD_LABEL, rupiah, timeOnly } from '@/lib/format';
 import { Modal } from '../ui/Modal';
 import { Receipt } from '../Receipt';
+import { printReceipt } from '@/lib/print';
 import { useApp, useToast } from '../providers';
 
 type Filters = { from: string; to: string; cashier: string; status: string; method: string; q: string };
@@ -221,7 +222,7 @@ function SaleModal({ sale, onClose, canVoid, onChanged }: { sale: Sale | null; o
             </div>
           ) : (
             <div className="mt-5 grid grid-cols-2 gap-2">
-              <button onClick={() => window.print()} className="btn btn-line btn-lg">cetak ulang</button>
+              <button onClick={(e) => printReceipt(e.currentTarget.closest('[role="dialog"]')?.querySelector<HTMLElement>('.print-area'))} className="btn btn-line btn-lg">cetak ulang</button>
               {canVoid && sale.status === 'selesai' ? (
                 <button onClick={() => setVoiding(true)} className="btn btn-lg bg-accent/10 text-accent hover:bg-accent/20">void transaksi</button>
               ) : (

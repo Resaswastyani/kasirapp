@@ -6,6 +6,8 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useApp, useCart, useToast } from './providers';
 import { Backdrop, Modal, useEscape } from './ui/Modal';
 import { Receipt } from './Receipt';
+import { ScanModal } from './ScanModal';
+import { printReceipt } from '@/lib/print';
 import { METHOD_LABEL, rupiah } from '@/lib/format';
 import type { PaymentMethod, Sale } from '@/lib/types';
 
@@ -27,7 +29,7 @@ export function CartDrawer() {
   const [sale, setSale] = useState<Sale | null>(null);
   const [extra, setExtra] = useState(false);
 
-  useEscape(cart.open && !sale, () => cart.setOpen(false));
+  useEscape(cart.open && !sale && !cart.scanOpen, () => cart.setOpen(false));
 
   const sub = cart.subtotal;
   const discVal = Number(discRaw.replace(/\D/g, '')) || 0;
@@ -107,6 +109,9 @@ export function CartDrawer() {
                   <p className="mt-1 text-[11px] text-muted">{cart.count} barang · {cart.lines.length} produk</p>
                 </div>
                 <div className="flex items-center gap-1">
+                  <button onClick={() => cart.setScanOpen(true)} className="btn btn-sm btn-ink gap-1.5" title="Scan barcode / QR atau ketik SKU">
+                    <ScanIcon /> scan
+                  </button>
                   {cart.lines.length > 0 && (
                     <button onClick={() => { cart.clear(); toast('Keranjang dikosongkan'); }} className="btn btn-sm btn-line">kosongkan</button>
                   )}
@@ -259,17 +264,27 @@ export function CartDrawer() {
         )}
       </AnimatePresence>
 
+      <ScanModal />
+
       <Modal open={!!sale} onClose={() => setSale(null)} title="Transaksi berhasil" width={440}>
         {sale && (
           <div>
             <Receipt sale={sale} settings={settings} />
             <div className="mt-5 grid grid-cols-2 gap-2">
-              <button onClick={() => window.print()} className="btn btn-line btn-lg">cetak struk</button>
+              <button onClick={(e) => printReceipt(e.currentTarget.closest('[role="dialog"]')?.querySelector<HTMLElement>('.print-area'))} className="btn btn-line btn-lg">cetak struk</button>
               <button onClick={() => { setSale(null); cart.setOpen(false); }} className="btn btn-accent btn-lg">transaksi baru</button>
             </div>
           </div>
         )}
       </Modal>
     </>
+  );
+}
+
+export function ScanIcon({ size = 13 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10" />
+    </svg>
   );
 }

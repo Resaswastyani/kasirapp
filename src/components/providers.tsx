@@ -26,6 +26,9 @@ type CartCtx = {
   subtotal: number;
   open: boolean;
   setOpen: (v: boolean) => void;
+  /** panel scan barcode/QR + ketik SKU */
+  scanOpen: boolean;
+  setScanOpen: (v: boolean) => void;
   add: (p: Product, qty?: number, from?: DOMRect | null) => boolean;
   setQty: (id: number, qty: number) => void;
   remove: (id: number) => void;
@@ -65,6 +68,7 @@ export function AppProviders({
   const storageKey = `kasira_cart_${user.uid}`;
   const [lines, setLines] = useState<CartLine[]>([]);
   const [open, setOpen] = useState(false);
+  const [scanOpen, setScanOpen] = useState(false);
   const [bump, setBump] = useState(0);
   const [flyers, setFlyers] = useState<Flyer[]>([]);
   const loaded = useRef(false);
@@ -138,13 +142,15 @@ export function AppProviders({
       subtotal: lines.reduce((s, l) => s + l.qty * l.product.price, 0),
       open,
       setOpen,
+      scanOpen,
+      setScanOpen,
       add,
       setQty,
       remove,
       clear,
       bump,
     }),
-    [lines, open, add, setQty, remove, clear, bump],
+    [lines, open, scanOpen, add, setQty, remove, clear, bump],
   );
 
   return (

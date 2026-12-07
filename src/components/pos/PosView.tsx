@@ -9,6 +9,7 @@ import { ProductList, type GroupBy } from './ProductList';
 import { activeCount, applyFilters, EMPTY_FILTERS, FilterPanel, type Filters } from './FilterPanel';
 import { LabelModal } from '../codes/LabelModal';
 import { useCart, useToast } from '../providers';
+import { ScanIcon } from '../CartDrawer';
 
 type View = 'list' | 'canvas';
 const VIEW_KEY = 'kasira_pos_view';
@@ -75,7 +76,7 @@ export function PosView({ products }: { products: Product[] }) {
     const h = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
       if (t.closest('input, textarea, select, [contenteditable]') || e.ctrlKey || e.metaKey || e.altKey) return;
-      if (document.querySelector('[role="dialog"]')) return;
+      if (document.querySelector('[role="dialog"]') || cart.scanOpen) return;
       if (e.key === '/' && !sel && !cart.open) {
         e.preventDefault();
         if (view === 'list') searchRef.current?.focus();
@@ -96,7 +97,7 @@ export function PosView({ products }: { products: Product[] }) {
     };
     window.addEventListener('keydown', h);
     return () => window.removeEventListener('keydown', h);
-  }, [scan, toast, cart.open, sel, view]);
+  }, [scan, toast, cart.open, cart.scanOpen, sel, view]);
 
   const filterButton = (compact: boolean) => (
     <button
@@ -111,6 +112,18 @@ export function PosView({ products }: { products: Product[] }) {
       {(compact ? nPanel : nActive) > 0 && (
         <span className="grid h-4 min-w-4 place-items-center rounded-full bg-white px-1 text-[9px] text-accent">{compact ? nPanel : nActive}</span>
       )}
+    </button>
+  );
+
+  const scanButton = (
+    <button
+      onClick={() => cart.setScanOpen(true)}
+      className="btn btn-ink h-9 gap-2 rounded-[10px] px-3 text-[11px]"
+      aria-label="Scan barcode atau QR"
+      title="Scan barcode / QR atau ketik SKU"
+    >
+      <ScanIcon />
+      <span className="hidden sm:inline">scan</span>
     </button>
   );
 
@@ -161,6 +174,7 @@ export function PosView({ products }: { products: Product[] }) {
               searchRef={searchRef}
               tools={
                 <>
+                  {scanButton}
                   {filterButton(true)}
                   {viewToggle}
                 </>
@@ -191,6 +205,7 @@ export function PosView({ products }: { products: Product[] }) {
             animate={{ y: sel ? 90 : 0, opacity: sel ? 0 : 1 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: sel ? 0 : 0.35 }}
           >
+            {scanButton}
             {filterButton(false)}
             <div className="pill p-0">{viewToggle}</div>
           </motion.div>
