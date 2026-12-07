@@ -10,8 +10,13 @@ const FIELDS = ['sku', 'name', 'edition', 'brand', 'category_id', 'price', 'cost
 export const PATCH = api(async (req: Request, ctx: Ctx) => {
   const me = await requireUser('manageProducts');
   const id = Number((await ctx.params).id);
-  const r = productSchema.partial().safeParse(await readJson(req));
+  const raw = await readJson<Record<string, unknown>>(req);
+  const r = productSchema.partial().safeParse(raw);
   if (!r.success) throw new HttpError(400, r.error.issues[0]?.message ?? 'Data produk tidak valid');
+  // Zod 4 tetap mengisi nilai default pada .partial(); hanya pakai kolom yang benar-benar dikirim
+  // agar perubahan kecil (mis. stok) tidak menimpa kolom lain dengan nilai default.
+  const sent = (k: string) => raw !== null && typeof raw === 'object' && Object.prototype.hasOwnProperty.call(raw, k);
+  if (sent('sku') && !r.data.sku) throw new HttpError(400, 'SKU tidak boleh kosong');
 
   const before = await one<{ name: string; stock: number }>('select name, stock from products where id = $1', [id]);
   if (!before) throw new HttpError(404, 'Produk tidak ditemukan');
@@ -19,7 +24,7 @@ export const PATCH = api(async (req: Request, ctx: Ctx) => {
   const sets: string[] = [];
   const params: unknown[] = [];
   for (const f of FIELDS) {
-    if (r.data[f] !== undefined) {
+    if (sent(f) && r.data[f] !== undefined) {
       params.push(r.data[f]);
       sets.push(`${f} = $${params.length}`);
     }
@@ -29,10 +34,10 @@ export const PATCH = api(async (req: Request, ctx: Ctx) => {
   await q(`update products set ${sets.join(', ')}, updated_at = now() where id = $${params.length}`, params);
 
   const detail =
-    r.data.stock !== undefined && r.data.stock !== before.stock && sets.length === 1
+    sent('stock') && r.data.stock !== before.stock && sets.length === 1
       ? `Stok ${before.name}: ${before.stock} → ${r.data.stock}`
       : `${r.data.name ?? before.name}`;
-  await logActivity(me.uid, r.data.stock !== undefined && sets.length === 1 ? 'stok_ubah' : 'produk_ubah', detail);
+  await logActivity(me.uid, sent('stock') && sets.length === 1 ? 'stok_ubah' : 'produk_ubah', detail);
   return NextResponse.json({ ok: true });
 });
 

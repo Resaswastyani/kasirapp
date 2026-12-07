@@ -9,11 +9,13 @@ Aplikasi kasir (point of sale) modern untuk toko, dengan tampilan kanvas produk 
 ## Fitur
 
 ### Layar kasir
-- Kanvas produk tak terbatas: geser dengan mouse/sentuh (ada inersia), scroll trackpad, atau tombol panah
+- Dua tampilan, bisa dipilih kapan saja (pilihan diingat per perangkat):
+  - **Daftar** (bawaan): produk dikelompokkan per kategori, merek, atau edisi, dengan pencarian (`/`) dan tombol lompat ke kelompok
+  - **Kanvas**: kanvas produk tak terbatas, geser dengan mouse/sentuh (ada inersia), scroll trackpad, atau tombol panah
 - Kursor "+" oranye dengan info harga & stok saat hover
 - Klik produk: produk terbang ke tengah → judul besar muncul per baris → layar terbelah jadi panel detail (thumbnail zoom, spesifikasi, akordeon, tombol tambah ke keranjang)
 - Panel filter oranye (merek, kategori, kondisi, edisi) dengan jumlah per opsi + pencarian (`/`)
-- Scan barcode / ketik SKU + Enter untuk langsung menambah ke keranjang
+- Setiap produk punya **barcode (Code 128) dan QR** berisi SKU-nya. Scan dengan pemindai barcode/QR, atau ketik SKU + Enter, untuk langsung menambah ke keranjang
 - Keranjang: ubah jumlah, diskon (Rp/%), PPN otomatis, nama pelanggan, catatan
 - Pembayaran tunai (tombol uang pas & nominal cepat, hitung kembalian), QRIS, debit, transfer
 - Struk siap cetak (printer thermal 80 mm)
@@ -24,7 +26,7 @@ Aplikasi kasir (point of sale) modern untuk toko, dengan tampilan kanvas produk 
 |---|---|
 | Dashboard | Pendapatan, transaksi, barang terjual, laba kotor (vs periode lalu), grafik harian, metode bayar, produk terlaris, kinerja kasir, stok menipis, jam ramai |
 | Transaksi | Riwayat dengan filter tanggal/kasir/metode/status, cetak ulang struk, **void** (stok dikembalikan otomatis) |
-| Produk | Tambah/ubah/arsip, unggah foto (dikompres otomatis) atau pilih ilustrasi, atur stok cepat |
+| Produk | Tambah/ubah/arsip, SKU otomatis per kategori (mis. `ATS-005`) dengan barcode & QR yang langsung muncul, cetak label (A4 3×7 atau stiker 50×30 mm), unggah foto atau pilih ilustrasi, atur stok cepat |
 | Pengguna | Tambah akun, ubah role, reset password, nonaktifkan |
 | Pengaturan | Nama toko, alamat, telepon, PPN, pesan struk + pratinjau struk |
 | Aktivitas | Log audit semua aksi penting |

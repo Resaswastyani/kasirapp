@@ -7,6 +7,8 @@ import { useApp, useCart } from '../providers';
 import { Accordion } from '../ui/Modal';
 import { rupiah } from '@/lib/format';
 import { can } from '@/lib/roles';
+import { CodeCard } from '../codes/Codes';
+import { LabelModal } from '../codes/LabelModal';
 
 type Phase = 'focus' | 'split' | 'closing';
 
@@ -57,6 +59,7 @@ export function ProductDetail({
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
   const [scrollable, setScrollable] = useState(false);
+  const [labelOpen, setLabelOpen] = useState(false);
   const imgRef = useRef<HTMLImageElement>(null);
 
   const desk = vp.w >= 1024;
@@ -81,7 +84,8 @@ export function ProductDetail({
   };
 
   useEffect(() => {
-    const h = (e: KeyboardEvent) => e.key === 'Escape' && close();
+    // Escape di modal label hanya menutup modal itu, bukan panel detail
+    const h = (e: KeyboardEvent) => e.key === 'Escape' && !document.querySelector('[role="dialog"]') && close();
     window.addEventListener('keydown', h);
     return () => window.removeEventListener('keydown', h);
   });
@@ -292,6 +296,13 @@ export function ProductDetail({
                   )}
                 </div>
               </Accordion>
+              <Accordion title="Barcode & QR">
+                <div className="max-w-[340px]">
+                  <CodeCard sku={product.sku} compact />
+                </div>
+                <p className="mt-2 text-[11px] text-muted">Pindai barcode atau QR ini untuk langsung menambah barang ke keranjang.</p>
+                <button onClick={() => setLabelOpen(true)} className="mt-2 text-[11px] font-semibold text-accent">cetak label →</button>
+              </Accordion>
             </motion.div>
 
             <motion.div {...stagger(3)} className="mt-7 flex flex-wrap items-center gap-2 max-md:sticky max-md:bottom-0 max-md:z-10 max-md:-mx-5 max-md:bg-soft/90 max-md:px-5 max-md:py-3 max-md:backdrop-blur-md [&>button]:max-md:flex-1">
@@ -336,6 +347,7 @@ export function ProductDetail({
           </div>
         </div>
       )}
+      <LabelModal open={labelOpen} onClose={() => setLabelOpen(false)} products={[product]} />
     </div>
   );
 }

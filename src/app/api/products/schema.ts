@@ -4,7 +4,8 @@ import { HttpError } from '@/lib/auth';
 const int = (min = 0) => z.coerce.number().int().min(min);
 
 export const productSchema = z.object({
-  sku: z.string().trim().min(1, 'SKU wajib diisi').max(40),
+  // kosong = dibuat otomatis (lihat src/lib/sku.ts); huruf besar agar cocok dengan hasil pindai
+  sku: z.string().trim().toUpperCase().max(40).default(''),
   name: z.string().trim().min(1, 'Nama produk wajib diisi').max(120),
   edition: z.string().trim().max(40).default('Koleksi'),
   brand: z.string().trim().max(60).default(''),
