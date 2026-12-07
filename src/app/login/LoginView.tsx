@@ -103,15 +103,18 @@ export function LoginView({ next }: { next?: string }) {
                     type={show ? 'text' : 'password'}
                     autoComplete="current-password"
                     required
-                    className="input pr-16"
+                    className="input pr-12"
                     placeholder="••••••••"
                   />
                   <button
                     type="button"
                     onClick={() => setShow((v) => !v)}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-muted transition hover:text-ink"
+                    aria-label={show ? 'Sembunyikan password' : 'Tampilkan password'}
+                    aria-pressed={show}
+                    title={show ? 'Sembunyikan password' : 'Tampilkan password'}
+                    className="absolute right-1.5 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-lg text-muted transition hover:bg-black/5 hover:text-ink"
                   >
-                    {show ? 'tutup' : 'lihat'}
+                    <EyeIcon off={show} />
                   </button>
                 </div>
               </label>
@@ -143,5 +146,16 @@ export function LoginView({ next }: { next?: string }) {
         </motion.div>
       </div>
     </main>
+  );
+}
+
+// mata terbuka = tampilkan; mata dicoret = sembunyikan lagi
+function EyeIcon({ off }: { off: boolean }) {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
+      <circle cx="12" cy="12" r="3" />
+      {off && <path d="M4 4l16 16" />}
+    </svg>
   );
 }

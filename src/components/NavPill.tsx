@@ -52,11 +52,30 @@ export function NavPill() {
   };
 
   const cartBtn = (
-    <button id="nav-cart" onClick={openCart} className="relative px-2 py-1 text-[11px] font-semibold text-ink transition hover:text-accent">
-      keranjang
-      <motion.sup animate={controls} className={`ml-0.5 inline-block text-[8px] ${cart.count ? 'text-accent' : 'text-muted'}`}>
-        ({cart.count})
-      </motion.sup>
+    <button
+      id="nav-cart"
+      onClick={openCart}
+      aria-label={`Keranjang, ${cart.count} barang`}
+      title="Keranjang"
+      className="relative grid h-8 w-8 place-items-center rounded-full text-ink transition hover:bg-black/5 hover:text-accent"
+    >
+      <motion.span animate={controls} className="grid">
+        <BagIcon />
+      </motion.span>
+      <AnimatePresence>
+        {cart.count > 0 && (
+          <motion.span
+            key="n"
+            initial={{ scale: 0 }}
+            animate={{ scale: 1 }}
+            exit={{ scale: 0 }}
+            transition={{ type: 'spring', stiffness: 600, damping: 28 }}
+            className="absolute -right-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-accent px-1 text-[9px] font-bold leading-none text-white tabular"
+          >
+            {cart.count > 99 ? '99+' : cart.count}
+          </motion.span>
+        )}
+      </AnimatePresence>
     </button>
   );
 
@@ -66,7 +85,7 @@ export function NavPill() {
         initial={{ opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-        className="pill fixed right-3 top-3 z-[55] flex items-center gap-0.5 px-1.5 py-1 sm:right-5 sm:top-5"
+        className="pill fixed right-3 top-3 z-[55] flex items-center gap-0.5 px-1 py-0.5 sm:right-5 sm:top-5 lg:px-1.5"
       >
         {/* desktop */}
         <div className="hidden items-center gap-0.5 lg:flex">
@@ -83,12 +102,17 @@ export function NavPill() {
           ))}
         </div>
         {/* mobile/tablet */}
-        <button onClick={() => setMenu(true)} className="flex items-center gap-1.5 px-2 py-1 text-[11px] font-semibold lg:hidden">
-          <span className="flex flex-col gap-[3px]">
-            <span className="block h-[1.5px] w-3.5 bg-ink" />
-            <span className="block h-[1.5px] w-2.5 bg-ink" />
+        <button
+          onClick={() => setMenu(true)}
+          aria-label="Buka menu"
+          aria-expanded={menu}
+          className="group grid h-8 w-8 place-items-center rounded-full transition hover:bg-black/5 lg:hidden"
+        >
+          <span className="flex flex-col items-end gap-[3.5px]">
+            <span className="block h-[1.6px] w-4 rounded-full bg-ink" />
+            <span className="block h-[1.6px] w-4 rounded-full bg-ink" />
+            <span className="block h-[1.6px] w-2.5 rounded-full bg-ink transition-[width] duration-300 group-hover:w-4" />
           </span>
-          menu
         </button>
         {cartBtn}
         <div ref={profileRef} className="relative ml-0.5">
@@ -139,7 +163,7 @@ export function NavPill() {
           >
             <div className="flex items-center justify-between">
               <span className="label">{ROLE_LABEL[user.role]} · {user.name}</span>
-              <button onClick={() => setMenu(false)} className="grid h-9 w-9 place-items-center rounded-full bg-black/10 text-xl">
+              <button onClick={() => setMenu(false)} aria-label="Tutup menu" className="grid h-9 w-9 place-items-center rounded-full bg-black/10 text-xl">
                 ×
               </button>
             </div>
@@ -163,7 +187,7 @@ export function NavPill() {
               ))}
             </nav>
             <div className="flex gap-2">
-              <button onClick={openCart} className="btn btn-ink flex-1">keranjang ({cart.count})</button>
+              <button onClick={openCart} className="btn btn-ink flex-1 gap-2"><BagIcon size={15} /> keranjang ({cart.count})</button>
               <button onClick={logout} className="btn bg-black/10 flex-1">keluar</button>
             </div>
           </motion.div>
@@ -172,6 +196,15 @@ export function NavPill() {
 
       <PasswordModal open={pwOpen} onClose={() => setPwOpen(false)} />
     </>
+  );
+}
+
+function BagIcon({ size = 17 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M5.5 8h13l-1 12.5h-11z" />
+      <path d="M9 10.5V7a3 3 0 0 1 6 0v3.5" />
+    </svg>
   );
 }
 
