@@ -1,12 +1,13 @@
 // Data awal (seed) untuk KASIRA.
-// Password default WAJIB diganti setelah login pertama (menu profil → Ganti password).
+// Password tidak disimpan di sini: scripts/db-setup.mjs membuat password acak untuk setiap
+// akun baru dan menampilkannya sekali di terminal. Ganti setelah login pertama.
 
 export const USERS = [
-  { name: 'Super Admin',     username: 'superadmin', password: 'super123',   role: 'super_admin' },
-  { name: 'Bagus Pratama',   username: 'owner',      password: 'owner123',   role: 'owner' },
-  { name: 'Sari Wulandari',  username: 'manager',    password: 'manager123', role: 'manager' },
-  { name: 'Andi Saputra',    username: 'kasir1',     password: 'kasir123',   role: 'kasir' },
-  { name: 'Rina Marlina',    username: 'kasir2',     password: 'kasir123',   role: 'kasir' },
+  { name: 'Super Admin',     username: 'superadmin', role: 'super_admin' },
+  { name: 'Bagus Pratama',   username: 'owner',      role: 'owner' },
+  { name: 'Sari Wulandari',  username: 'manager',    role: 'manager' },
+  { name: 'Andi Saputra',    username: 'kasir1',     role: 'kasir' },
+  { name: 'Rina Marlina',    username: 'kasir2',     role: 'kasir' },
 ];
 
 export const CATEGORIES = [

@@ -57,7 +57,7 @@ Aturan hak akses ada di satu tempat: [`src/lib/roles.ts`](src/lib/roles.ts) — 
 | Kasir 1 | `kasir1` |
 | Kasir 2 | `kasir2` |
 
-Password awal sengaja tidak dicantumkan di sini; mintalah ke pengelola aplikasi.
+Password tidak tersimpan di repo. Saat sebuah akun dibuat pertama kali, `npm run db:setup` membuat password acak untuknya dan menampilkannya **sekali** di terminal, jadi catat saat itu juga. Akun yang sudah ada tidak diubah. Lupa password? Super admin bisa meresetnya di halaman *Pengguna*.
 
 > ⚠️ **Segera ganti password setiap akun** setelah login pertama (klik avatar di kanan atas → *Ganti password*).
 
@@ -68,7 +68,7 @@ Password awal sengaja tidak dicantumkan di sini; mintalah ke pengelola aplikasi.
 ```bash
 npm install
 cp .env.example .env.local      # lalu isi DATABASE_URL dan AUTH_SECRET
-npm run db:setup                # buat tabel + user + produk awal
+npm run db:setup                # buat tabel + user + produk awal (catat password yang tampil)
 npm run db:demo                 # (opsional) + contoh transaksi 30 hari untuk dashboard
 npm run dev
 ```

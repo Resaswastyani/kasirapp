@@ -1,8 +1,9 @@
 // Membuat tabel + mengisi data awal.
-//   npm run db:setup              -> skema + user + kategori + produk
+//   npm run db:setup              -> skema + user (password acak, tampil sekali) + kategori + produk
 //   npm run db:setup -- --demo    -> + contoh transaksi 30 hari terakhir (untuk dashboard)
 //   npm run db:clear-demo         -> hapus contoh transaksi
 import { readFileSync } from 'node:fs';
+import { randomInt } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { Pool } from '@neondatabase/serverless';
@@ -11,6 +12,14 @@ import { USERS, CATEGORIES, PRODUCTS } from './seed-data.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const args = new Set(process.argv.slice(2));
+
+// 12 karakter acak (kriptografis), tanpa huruf/angka yang mirip seperti 0/O dan 1/l/I
+function randomPassword(len = 12) {
+  const abc = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let s = '';
+  for (let i = 0; i < len; i++) s += abc[randomInt(abc.length)];
+  return s;
+}
 
 if (!process.env.DATABASE_URL) {
   console.error('DATABASE_URL belum di-set. Salin .env.example menjadi .env.local lalu isi.');
@@ -33,15 +42,26 @@ try {
     await db.query(schema);
     console.log('✓ Skema siap');
 
+    // Akun baru mendapat password acak yang hanya ditampilkan sekali di sini.
+    // Akun yang sudah ada tidak disentuh (password-nya tetap).
+    const created = [];
     for (const u of USERS) {
-      const hash = await bcrypt.hash(u.password, 10);
-      await db.query(
+      const password = randomPassword();
+      const hash = await bcrypt.hash(password, 10);
+      const r = await db.query(
         `insert into users (name, username, password_hash, role) values ($1,$2,$3,$4)
-         on conflict (username) do nothing`,
+         on conflict (username) do nothing returning id`,
         [u.name, u.username, hash, u.role],
       );
+      if (r.rowCount) created.push({ username: u.username, role: u.role, password });
     }
-    console.log(`✓ ${USERS.length} pengguna (lewati yang sudah ada)`);
+    if (created.length) {
+      console.log(`✓ ${created.length} pengguna baru. Catat password berikut sekarang, tidak akan ditampilkan lagi:`);
+      console.table(created);
+    }
+    if (created.length < USERS.length) {
+      console.log(`✓ ${USERS.length - created.length} pengguna sudah ada, password-nya tidak diubah`);
+    }
 
     for (const c of CATEGORIES) {
       await db.query(
