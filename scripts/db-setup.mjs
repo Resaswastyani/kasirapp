@@ -84,6 +84,13 @@ try {
     }
     console.log(`✓ ${PRODUCTS.length} produk`);
 
+    // gambar bawaan lama (ilustrasi SVG flat) -> versi realistis (WebP)
+    const moved = await db.query(
+      `update products set image = regexp_replace(image, '\\.svg$', '.webp')
+        where image ~ '^/products/[a-z-]+\\.svg$'`,
+    );
+    if (moved.rowCount) console.log(`✓ ${moved.rowCount} gambar produk diganti ke versi WebP`);
+
     await db.query(
       `update store_settings set store_name = 'KASIRA Streetwear', address = 'Jl. Braga No. 21, Bandung',
               phone = '0812-0000-2026', tax_rate = 11

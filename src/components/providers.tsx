@@ -76,7 +76,8 @@ export function AppProviders({
   useEffect(() => {
     try {
       const raw = localStorage.getItem(storageKey);
-      if (raw) setLines(JSON.parse(raw));
+      // keranjang lama bisa masih menyimpan jalur ilustrasi .svg yang sudah diganti .webp
+      if (raw) setLines(JSON.parse(raw.replace(/("\/products\/[a-z-]+)\.svg"/g, '$1.webp"')));
     } catch {}
     loaded.current = true;
   }, [storageKey]);

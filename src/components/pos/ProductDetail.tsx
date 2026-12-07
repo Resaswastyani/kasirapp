@@ -9,6 +9,7 @@ import { rupiah } from '@/lib/format';
 import { can } from '@/lib/roles';
 import { CodeCard } from '../codes/Codes';
 import { LabelModal } from '../codes/LabelModal';
+import { BrandBadge } from '@/components/BrandBadge';
 
 type Phase = 'focus' | 'split' | 'closing';
 
@@ -251,6 +252,16 @@ export function ProductDetail({
           style={side ? { left: leftW, top: 0, right: 0, bottom: 0 } : { left: 0, right: 0, top: panelH, bottom: 0 }}
         >
           <div className={`flex min-h-full flex-col justify-center ${desk ? 'px-[5vw] py-24' : side ? 'px-8 py-20' : 'px-5 pb-10 pt-7'}`}>
+            {product.brand && (
+              <motion.div
+                className="mb-4"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: phase === 'closing' ? 0 : 1, y: 0 }}
+                transition={{ duration: 0.4, delay: phase === 'closing' ? 0 : 0.25 }}
+              >
+                <BrandBadge brand={product.brand} size={desk ? 34 : 28} />
+              </motion.div>
+            )}
             <motion.h2
               className="display"
               style={{ fontSize: desk ? 'min(3.15vw, 56px)' : side ? '4.4vw' : '8.6vw' }}

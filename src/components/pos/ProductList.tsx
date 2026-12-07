@@ -8,6 +8,7 @@ import { Logo } from '../Logo';
 import { RevealTitle } from '../ui/Modal';
 import { QrCode } from '../codes/Codes';
 import { useCart } from '../providers';
+import { BrandBadge } from '@/components/BrandBadge';
 
 export type GroupBy = 'category' | 'brand' | 'edition';
 
@@ -319,8 +320,11 @@ const Row = memo(function Row({
 
         <div className="min-w-0">
           <p className="truncate text-[14px] font-semibold leading-tight sm:text-[15px]">{p.name}</p>
-          <p className="truncate text-[11px] text-muted">
-            {p.brand || '—'} · <span className={p.edition === 'Rilis Baru' ? 'text-accent' : ''}>{p.edition}</span>
+          <p className="flex min-w-0 items-center gap-1.5 text-[11px] text-muted">
+            <BrandBadge brand={p.brand} size={14} />
+            <span className="truncate">
+              {p.brand || '—'} · <span className={p.edition === 'Rilis Baru' ? 'text-accent' : ''}>{p.edition}</span>
+            </span>
           </p>
           <p className="mt-1 flex items-baseline gap-2 md:hidden">
             <span className="text-[13px] font-semibold tabular">{rupiah(p.price)}</span>

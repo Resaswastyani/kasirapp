@@ -2,8 +2,12 @@ import 'server-only';
 import { one, q } from './db';
 import type { Category, Product, Sale, SaleItem, StoreSettings, UserRow } from './types';
 
+// Gambar bawaan lama (ilustrasi .svg) sudah diganti versi .webp. Jalur lama yang masih
+// tersimpan di database dibaca sebagai jalur baru, jadi tidak pernah tampil rusak.
+const IMAGE = String.raw`regexp_replace(p.image, '^(/products/[a-z-]+)[.]svg$', '\1.webp') as image`;
+
 const PRODUCT_COLS = `p.id, p.sku, p.name, p.edition, p.brand, p.category_id, c.name as category, p.price, p.cost,
-  p.stock, p.size, p.material, p.color, p.condition, p.description, p.image, p.is_active`;
+  p.stock, p.size, p.material, p.color, p.condition, p.description, ${IMAGE}, p.is_active`;
 
 export async function listProducts(opts: { includeInactive?: boolean } = {}): Promise<Product[]> {
   return q<Product>(
@@ -154,7 +158,7 @@ export async function getDashboard(days: number): Promise<DashboardData> {
       [days],
     ),
     q(
-      `select p.id, p.name, p.image, sum(si.qty)::int as qty, sum(si.subtotal)::float as revenue
+      `select p.id, p.name, ${IMAGE}, sum(si.qty)::int as qty, sum(si.subtotal)::float as revenue
        from sale_items si join sales s on s.id = si.sale_id join products p on p.id = si.product_id
        where s.status = 'selesai' and ${cur}
        group by p.id order by qty desc, revenue desc limit 6`,
@@ -177,7 +181,7 @@ export async function getDashboard(days: number): Promise<DashboardData> {
        from sales s where s.status = 'selesai' and ${cur} group by 1 order by 1`,
       [days],
     ),
-    q(`select id, name, image, stock, sku from products where is_active and stock <= 5 order by stock, name limit 8`),
+    q(`select p.id, p.name, ${IMAGE}, p.stock, p.sku from products p where p.is_active and p.stock <= 5 order by p.stock, p.name limit 8`),
     q<Sale>(
       `select ${SALE_COLS} from sales s join users u on u.id = s.cashier_id left join users v on v.id = s.voided_by
        order by s.created_at desc limit 6`,

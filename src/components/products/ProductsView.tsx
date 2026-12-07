@@ -9,13 +9,14 @@ import { Modal } from '../ui/Modal';
 import { useToast } from '../providers';
 import { CodeCard } from '../codes/Codes';
 import { LabelModal } from '../codes/LabelModal';
+import { BrandBadge } from '@/components/BrandBadge';
 
 const ART = [
   'kaos-senja', 'kaos-malam', 'kaos-sage', 'rugby-lawang', 'hoodie-bata', 'fleece-teal', 'coach-hitam', 'bomber-zaitun',
   'kargo-marun', 'jeans-pudar', 'chino-pasir', 'trail-jamur', 'runner-abu', 'sneakers-kapur', 'chelsea-lumut',
   'wrap-samudra', 'cateye-anggur', 'kotak-jelaga', 'topi-zaitun', 'beanie-jingga', 'tote-pasar', 'selempang-malam',
   'jam-kapsul', 'kaos-kaki',
-].map((a) => `/products/${a}.svg`);
+].map((a) => `/products/${a}.webp`);
 
 const CONDITIONS = ['Baru', 'Seperti baru', 'Sangat baik', 'Baik'];
 const EDITIONS = ['Rilis Baru', 'Koleksi Inti', 'Edisi Arsip'];
@@ -124,7 +125,10 @@ export function ProductsView({
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
                   <p className="truncate text-[13px] font-semibold leading-tight">{p.name}</p>
-                  <p className="truncate text-[11px] text-muted">{p.brand} · {p.category ?? '—'} · <span className="font-mono">{p.sku}</span></p>
+                  <p className="flex min-w-0 items-center gap-1.5 text-[11px] text-muted">
+                    <BrandBadge brand={p.brand} size={14} />
+                    <span className="truncate">{p.brand || '—'} · {p.category ?? '—'} · <span className="font-mono">{p.sku}</span></span>
+                  </p>
                 </div>
                 <div className="flex shrink-0 gap-3">
                   <button onClick={() => showLabels([p])} className="text-[11px] font-semibold text-muted transition hover:text-accent">label</button>

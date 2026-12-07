@@ -13,6 +13,7 @@ Aplikasi kasir (point of sale) modern untuk toko, dengan tampilan kanvas produk 
   - **Daftar** (bawaan): produk dikelompokkan per kategori, merek, atau edisi, dengan pencarian (`/`) dan tombol lompat ke kelompok
   - **Kanvas**: kanvas produk tak terbatas, geser dengan mouse/sentuh (ada inersia), scroll trackpad, atau tombol panah
 - Kursor "+" oranye dengan info harga & stok saat hover
+- Gambar produk bergaya foto (cahaya, tekstur kain, kilap bahan) dan setiap produk menampilkan logo mereknya
 - Klik produk: produk terbang ke tengah → judul besar muncul per baris → layar terbelah jadi panel detail (thumbnail zoom, spesifikasi, akordeon, tombol tambah ke keranjang)
 - Panel filter oranye (merek, kategori, kondisi, edisi) dengan jumlah per opsi + pencarian (`/`)
 - Setiap produk punya **barcode (Code 128) dan QR** berisi SKU-nya
@@ -86,7 +87,7 @@ Buka http://localhost:3000.
 | `npm run db:setup` | Buat/ perbarui skema + data awal (aman diulang) |
 | `npm run db:demo` | Tambah contoh transaksi untuk dashboard |
 | `npm run db:clear-demo` | Hapus semua contoh transaksi |
-| `npm run art` | Buat ulang ilustrasi produk SVG di `public/products` |
+| `npm run art` | Render ulang gambar produk (WebP) di `public/products` |
 
 ---
 
@@ -109,4 +110,4 @@ src/components/pos/        kanvas produk, detail produk, panel filter
 src/components/            keranjang, struk, navigasi, modal, grafik
 ```
 
-Ilustrasi produk dan logo KASIRA dibuat khusus untuk proyek ini (SVG di `public/`).
+Gambar produk, logo KASIRA, dan logo merek (Sore Studio, Kala Works, Lawang, dll.) semuanya fiktif dan dibuat khusus untuk proyek ini. Gambar produk dirender dari SVG ke WebP oleh `scripts/gen-art.mjs`; untuk foto asli, unggah lewat halaman *Produk*.

@@ -10,6 +10,7 @@ import { ScanModal } from './ScanModal';
 import { printReceipt } from '@/lib/print';
 import { METHOD_LABEL, rupiah } from '@/lib/format';
 import type { PaymentMethod, Sale } from '@/lib/types';
+import { BrandBadge } from './BrandBadge';
 
 const METHODS: PaymentMethod[] = ['tunai', 'qris', 'debit', 'transfer'];
 
@@ -146,7 +147,10 @@ export function CartDrawer() {
                           </div>
                           <div className="min-w-0 flex-1">
                             <p className="truncate text-[13px] font-semibold leading-tight">{l.product.name}</p>
-                            <p className="truncate text-[11px] text-muted">{l.product.brand} · {l.product.size}</p>
+                            <p className="flex min-w-0 items-center gap-1.5 text-[11px] text-muted">
+                              <BrandBadge brand={l.product.brand} size={13} />
+                              <span className="truncate">{l.product.brand || '—'} · {l.product.size}</span>
+                            </p>
                             <p className="mt-1 text-[12px] tabular">{rupiah(l.product.price)}</p>
                           </div>
                           <div className="flex flex-col items-end gap-1.5">

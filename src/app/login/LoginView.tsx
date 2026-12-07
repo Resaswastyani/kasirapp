@@ -54,7 +54,7 @@ export function LoginView({ next }: { next?: string }) {
             <div key={key} className="grid place-items-center" style={{ width: 'var(--cell)', height: 'var(--cell)' }}>
               { }
               <motion.img
-                src={`/products/${a}.svg`}
+                src={`/products/${a}.webp`}
                 alt=""
                 className="w-[62%] object-contain"
                 initial={{ opacity: 0, scale: 0.8, y: 30 }}
