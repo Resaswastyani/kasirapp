@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+<defs>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="170%" color-interpolation-filters="sRGB">
+  <feDropShadow dx="6" dy="14" stdDeviation="10" flood-color="#1d1d1d" flood-opacity=".26"/>
+</filter>
+<linearGradient id="lit" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#fff" stop-opacity=".22"/>
+  <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+  <stop offset="1" stop-color="#000" stop-opacity=".22"/>
+</linearGradient>
+<linearGradient id="sheen" x1="0" y1="0" x2="1" y2=".6">
+  <stop offset="0" stop-color="#fff" stop-opacity=".28"/>
+  <stop offset=".35" stop-color="#fff" stop-opacity=".02"/>
+  <stop offset=".6" stop-color="#fff" stop-opacity=".14"/>
+  <stop offset="1" stop-color="#000" stop-opacity=".25"/>
+</linearGradient>
+<clipPath id="c18"><path d="M106 250 C 104 140 150 84 200 84 C 250 84 296 140 294 250 Z"/></clipPath>
+</defs>
+<g filter="url(#sh)">
+  <path d="M106 250 C 104 140 150 84 200 84 C 250 84 296 140 294 250 Z" fill="#e05a22"/>
+  <g clip-path="url(#c18)"><path d="M100 80 L100 260 M109 80 L109 260 M118 80 L118 260 M127 80 L127 260 M136 80 L136 260 M145 80 L145 260 M154 80 L154 260 M163 80 L163 260 M172 80 L172 260 M181 80 L181 260 M190 80 L190 260 M199 80 L199 260 M208 80 L208 260 M217 80 L217 260 M226 80 L226 260 M235 80 L235 260 M244 80 L244 260 M253 80 L253 260 M262 80 L262 260 M271 80 L271 260 M280 80 L280 260 M289 80 L289 260 M298 80 L298 260 " fill="none" stroke="#923b16" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.35"/></g>
+  <path d="M94 236 Q200 220 306 236 L310 320 Q200 336 90 320 Z" fill="#d35520"/>
+  <path d="M96 230 L96 332 M105 230 L105 332 M114 230 L114 332 M123 230 L123 332 M132 230 L132 332 M141 230 L141 332 M150 230 L150 332 M159 230 L159 332 M168 230 L168 332 M177 230 L177 332 M186 230 L186 332 M195 230 L195 332 M204 230 L204 332 M213 230 L213 332 M222 230 L222 332 M231 230 L231 332 M240 230 L240 332 M249 230 L249 332 M258 230 L258 332 M267 230 L267 332 M276 230 L276 332 M285 230 L285 332 M294 230 L294 332 M303 230 L303 332 " fill="none" stroke="#8b3815" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.4"/>
+  <rect x="236" y="262" width="34" height="22" rx="3" fill="#1e1e1e"/>
+  <path d="M106 250 C 104 140 150 84 200 84 C 250 84 296 140 294 250 Z" fill="url(#lit)"/><path d="M94 236 Q200 220 306 236 L310 320 Q200 336 90 320 Z" fill="url(#lit)"/></g>
+</svg>

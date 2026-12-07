@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+<defs>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="170%" color-interpolation-filters="sRGB">
+  <feDropShadow dx="6" dy="14" stdDeviation="10" flood-color="#1d1d1d" flood-opacity=".26"/>
+</filter>
+<linearGradient id="lit" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#fff" stop-opacity=".22"/>
+  <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+  <stop offset="1" stop-color="#000" stop-opacity=".22"/>
+</linearGradient>
+<linearGradient id="sheen" x1="0" y1="0" x2="1" y2=".6">
+  <stop offset="0" stop-color="#fff" stop-opacity=".28"/>
+  <stop offset=".35" stop-color="#fff" stop-opacity=".02"/>
+  <stop offset=".6" stop-color="#fff" stop-opacity=".14"/>
+  <stop offset="1" stop-color="#000" stop-opacity=".25"/>
+</linearGradient>
+<clipPath id="c2"><path d="M152 74 Q200 96 248 74 L302 90 Q326 100 354 142 L324 188 L294 172 L296 334 Q200 344 104 334 L106 172 L76 188 L46 142 Q74 100 98 90 Z"/></clipPath>
+</defs>
+<g filter="url(#sh)">
+  <path d="M152 74 Q200 96 248 74 L302 90 Q326 100 354 142 L324 188 L294 172 L296 334 Q200 344 104 334 L106 172 L76 188 L46 142 Q74 100 98 90 Z" fill="#a7b596"/>
+  <path d="M152 74 Q200 96 248 74 Q200 122 152 74 Z" fill="#757f69"/>
+  <path d="M150 74 Q200 120 250 74" fill="none" stroke="#93a283" stroke-width="11" stroke-linecap="round"/>
+  <g clip-path="url(#c2)">
+    <path d="M150 200 Q165 262 140 330 M262 190 Q246 250 262 330 M106 176 Q120 182 128 200 M294 176 Q280 182 272 200" fill="none" stroke="#909c81" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+  </g>
+  <path d="M110 322 Q200 332 290 322" fill="none" stroke="#909c81" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round" opacity=".55"/>
+  <path d="M56 148 L84 176 M344 148 L316 176" fill="none" stroke="#909c81" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round" opacity=".55"/>
+  
+  <path d="M152 74 Q200 96 248 74 L302 90 Q326 100 354 142 L324 188 L294 172 L296 334 Q200 344 104 334 L106 172 L76 188 L46 142 Q74 100 98 90 Z" fill="url(#lit)"/></g>
+</svg>

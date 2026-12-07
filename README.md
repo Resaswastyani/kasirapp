@@ -1,36 +1,105 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# KASIRA — Aplikasi Kasir
 
-## Getting Started
+Aplikasi kasir (point of sale) modern untuk toko, dengan tampilan kanvas produk yang bisa digeser tanpa batas, animasi transisi detail produk, dan back-office lengkap untuk owner, manager, dan super admin.
 
-First, run the development server:
+**Stack:** Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Motion · PostgreSQL (Neon) · JWT session (jose) · bcrypt
+
+---
+
+## Fitur
+
+### Layar kasir
+- Kanvas produk tak terbatas: geser dengan mouse/sentuh (ada inersia), scroll trackpad, atau tombol panah
+- Kursor "+" oranye dengan info harga & stok saat hover
+- Klik produk: produk terbang ke tengah → judul besar muncul per baris → layar terbelah jadi panel detail (thumbnail zoom, spesifikasi, akordeon, tombol tambah ke keranjang)
+- Panel filter oranye (merek, kategori, kondisi, edisi) dengan jumlah per opsi + pencarian (`/`)
+- Scan barcode / ketik SKU + Enter untuk langsung menambah ke keranjang
+- Keranjang: ubah jumlah, diskon (Rp/%), PPN otomatis, nama pelanggan, catatan
+- Pembayaran tunai (tombol uang pas & nominal cepat, hitung kembalian), QRIS, debit, transfer
+- Struk siap cetak (printer thermal 80 mm)
+- Checkout atomik di database: stok dicek & dikurangi dalam satu transaksi
+
+### Back-office
+| Halaman | Isi |
+|---|---|
+| Dashboard | Pendapatan, transaksi, barang terjual, laba kotor (vs periode lalu), grafik harian, metode bayar, produk terlaris, kinerja kasir, stok menipis, jam ramai |
+| Transaksi | Riwayat dengan filter tanggal/kasir/metode/status, cetak ulang struk, **void** (stok dikembalikan otomatis) |
+| Produk | Tambah/ubah/arsip, unggah foto (dikompres otomatis) atau pilih ilustrasi, atur stok cepat |
+| Pengguna | Tambah akun, ubah role, reset password, nonaktifkan |
+| Pengaturan | Nama toko, alamat, telepon, PPN, pesan struk + pratinjau struk |
+| Aktivitas | Log audit semua aksi penting |
+
+### Hak akses per role
+| Fitur | Super Admin | Owner | Manager | Kasir |
+|---|:-:|:-:|:-:|:-:|
+| Layar kasir & checkout | ✓ | ✓ | ✓ | ✓ |
+| Transaksi | semua | semua | semua | milik sendiri |
+| Void transaksi | ✓ | ✓ | ✓ | – |
+| Dashboard | ✓ | ✓ | ✓ | – |
+| Kelola produk & stok | ✓ | ✓ | ✓ | – |
+| Kelola pengguna | semua role | manager & kasir | – | – |
+| Pengaturan toko | ✓ | ✓ | – | – |
+| Log aktivitas | ✓ | ✓ | – | – |
+
+Aturan hak akses ada di satu tempat: [`src/lib/roles.ts`](src/lib/roles.ts) — dipakai oleh middleware, API, dan UI.
+
+---
+
+## Akun awal
+
+| Role | Username | Password |
+|---|---|---|
+| Super Admin | `superadmin` | `super123` |
+| Owner | `owner` | `owner123` |
+| Manager | `manager` | `manager123` |
+| Kasir 1 | `kasir1` | `kasir123` |
+| Kasir 2 | `kasir2` | `kasir123` |
+
+> ⚠️ **Segera ganti semua password di atas** setelah login pertama (klik avatar di kanan atas → *Ganti password*).
+
+---
+
+## Menjalankan secara lokal
 
 ```bash
+npm install
+cp .env.example .env.local      # lalu isi DATABASE_URL dan AUTH_SECRET
+npm run db:setup                # buat tabel + user + produk awal
+npm run db:demo                 # (opsional) + contoh transaksi 30 hari untuk dashboard
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Skrip
+| Perintah | Fungsi |
+|---|---|
+| `npm run dev` | Server pengembangan |
+| `npm run build` / `npm start` | Build & jalankan versi produksi |
+| `npm run db:setup` | Buat/ perbarui skema + data awal (aman diulang) |
+| `npm run db:demo` | Tambah contoh transaksi untuk dashboard |
+| `npm run db:clear-demo` | Hapus semua contoh transaksi |
+| `npm run art` | Buat ulang ilustrasi produk SVG di `public/products` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## Deploy (Vercel)
+1. Import repo ini ke Vercel.
+2. Isi environment variable `DATABASE_URL` dan `AUTH_SECRET`.
+3. Deploy. Skema database cukup dibuat sekali lewat `npm run db:setup` dari komputer lokal.
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Struktur folder
+```
+db/schema.sql              skema + fungsi create_sale() & void_sale()
+scripts/                   setup database, data awal, generator ilustrasi
+src/middleware.ts          proteksi halaman & API berdasarkan sesi/role
+src/lib/                   koneksi DB, sesi, role, query, format
+src/app/api/               endpoint REST (auth, products, sales, users, settings)
+src/app/(app)/             halaman: kasir, dashboard, transaksi, produk, pengguna, pengaturan, aktivitas
+src/components/pos/        kanvas produk, detail produk, panel filter
+src/components/            keranjang, struk, navigasi, modal, grafik
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Ilustrasi produk dan logo KASIRA dibuat khusus untuk proyek ini (SVG di `public/`).
