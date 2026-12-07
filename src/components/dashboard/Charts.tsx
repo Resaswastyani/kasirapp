@@ -145,10 +145,13 @@ export function Delta({ cur, prev }: { cur: number; prev: number }) {
   const d = ((cur - prev) / prev) * 100;
   const up = d >= 0;
   return (
-    <span className={`inline-flex items-center gap-1 text-[11px] font-semibold ${up ? 'text-good' : 'text-accent'}`}>
-      <span aria-hidden>{up ? '▲' : '▼'}</span>
-      {up ? 'naik' : 'turun'} {Math.abs(d).toLocaleString('id-ID', { maximumFractionDigits: 1 })}%
-      <span className="font-normal text-muted">vs periode lalu</span>
+    <span className="inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] leading-tight">
+      <span className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-1.5 py-0.5 font-semibold ${up ? 'bg-good/12 text-good' : 'bg-accent/12 text-accent'}`}>
+        <span aria-hidden className="text-[8px]">{up ? '▲' : '▼'}</span>
+        <span className="sr-only">{up ? 'naik' : 'turun'}</span>
+        {Math.abs(d).toLocaleString('id-ID', { maximumFractionDigits: 1 })}%
+      </span>
+      <span className="whitespace-nowrap text-muted">vs periode lalu</span>
     </span>
   );
 }

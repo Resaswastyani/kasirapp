@@ -24,6 +24,8 @@ export function TransactionsView({
   const [f, setF] = useState(filters);
   const [detail, setDetail] = useState<Sale | null>(null);
   const [loadingId, setLoadingId] = useState<number | null>(null);
+  const [more, setMore] = useState(false);
+  const nMore = [f.cashier, f.method, f.status].filter(Boolean).length;
 
   const go = (next: Partial<Filters> & { page?: number }) => {
     const merged = { ...f, ...next };
@@ -52,54 +54,68 @@ export function TransactionsView({
 
   return (
     <div className={`transition-opacity ${pending ? 'opacity-60' : ''}`}>
-      {/* filter */}
-      <div className="card fade-up mb-3 flex flex-wrap items-end gap-3 p-4" style={{ animationDelay: '.15s' }}>
-        <label className="field w-[150px]"><span>Dari</span>
-          <input type="date" value={f.from} max={f.to} onChange={(e) => go({ from: e.target.value, page: 1 })} className="input h-9" />
-        </label>
-        <label className="field w-[150px]"><span>Sampai</span>
-          <input type="date" value={f.to} min={f.from} onChange={(e) => go({ to: e.target.value, page: 1 })} className="input h-9" />
-        </label>
-        <div className="flex gap-1 pb-0.5">
-          {[[1, 'hari ini'], [7, '7 hari'], [30, '30 hari']].map(([d, l]) => (
-            <button key={d} onClick={() => preset(Number(d))} className="btn btn-sm btn-ghost">{l}</button>
-          ))}
-        </div>
-        {canSeeAll && (
-          <label className="field w-[160px]"><span>Kasir</span>
-            <select value={f.cashier} onChange={(e) => go({ cashier: e.target.value, page: 1 })} className="input h-9">
-              <option value="">Semua</option>
-              {cashiers.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-            </select>
-          </label>
-        )}
-        <label className="field w-[130px]"><span>Metode</span>
-          <select value={f.method} onChange={(e) => go({ method: e.target.value, page: 1 })} className="input h-9">
-            <option value="">Semua</option>
-            {Object.entries(METHOD_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-          </select>
-        </label>
-        <label className="field w-[130px]"><span>Status</span>
-          <select value={f.status} onChange={(e) => go({ status: e.target.value, page: 1 })} className="input h-9">
-            <option value="">Semua</option>
-            <option value="selesai">Selesai</option>
-            <option value="void">Dibatalkan</option>
-          </select>
-        </label>
+      {/* filter: di mobile cari + rentang cepat selalu tampil, sisanya dilipat */}
+      <div className="card fade-up mb-3 flex flex-col gap-3 p-3 sm:p-4 md:flex-row md:flex-wrap md:items-end" style={{ animationDelay: '.15s' }}>
         <form
           onSubmit={(e) => { e.preventDefault(); go({ page: 1 }); }}
-          className="field min-w-[180px] flex-1"
+          className="field min-w-[180px] md:order-last md:flex-1"
         >
           <span>Cari invoice / pelanggan</span>
-          <input value={f.q} onChange={(e) => setF({ ...f, q: e.target.value })} onBlur={() => f.q !== filters.q && go({ page: 1 })} placeholder="INV-…" className="input h-9" />
+          <input type="search" enterKeyHint="search" value={f.q} onChange={(e) => setF({ ...f, q: e.target.value })} onBlur={() => f.q !== filters.q && go({ page: 1 })} placeholder="INV-…" className="input h-11 md:h-9" />
         </form>
+        <div className="flex items-center gap-2 md:contents">
+          <div className="grid flex-1 grid-cols-3 gap-1 rounded-xl bg-black/[0.04] p-1 md:order-2 md:flex md:flex-none md:bg-transparent md:p-0 md:pb-0.5">
+            {[[1, 'hari ini'], [7, '7 hari'], [30, '30 hari']].map(([d, l]) => (
+              <button key={d} onClick={() => preset(Number(d))} className="btn btn-sm btn-ghost px-2 max-md:bg-transparent max-md:hover:bg-white/70">{l}</button>
+            ))}
+          </div>
+          <button
+            onClick={() => setMore((v) => !v)}
+            aria-expanded={more}
+            aria-controls="trx-more"
+            className={`btn h-11 shrink-0 gap-1.5 px-3 md:hidden ${more ? 'btn-ink' : 'btn-line'}`}
+          >
+            <svg width="14" height="12" viewBox="0 0 12 10" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden><path d="M1 1h10M3 5h6M5 9h2" /></svg>
+            filter
+            {nMore > 0 && <span className="grid h-4 min-w-4 place-items-center rounded-full bg-accent px-1 text-[10px] text-white">{nMore}</span>}
+          </button>
+        </div>
+        <div id="trx-more" className={`${more ? 'grid' : 'hidden'} grid-cols-2 gap-3 md:contents`}>
+          <label className="field md:order-1 md:w-[150px]"><span>Dari</span>
+            <input type="date" value={f.from} max={f.to} onChange={(e) => go({ from: e.target.value, page: 1 })} className="input h-11 md:h-9" />
+          </label>
+          <label className="field md:order-1 md:w-[150px]"><span>Sampai</span>
+            <input type="date" value={f.to} min={f.from} onChange={(e) => go({ to: e.target.value, page: 1 })} className="input h-11 md:h-9" />
+          </label>
+          {canSeeAll && (
+            <label className="field col-span-2 md:order-3 md:w-[160px]"><span>Kasir</span>
+              <select value={f.cashier} onChange={(e) => go({ cashier: e.target.value, page: 1 })} className="input h-11 md:h-9">
+                <option value="">Semua</option>
+                {cashiers.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+              </select>
+            </label>
+          )}
+          <label className="field md:order-3 md:w-[130px]"><span>Metode</span>
+            <select value={f.method} onChange={(e) => go({ method: e.target.value, page: 1 })} className="input h-11 md:h-9">
+              <option value="">Semua</option>
+              {Object.entries(METHOD_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+            </select>
+          </label>
+          <label className="field md:order-3 md:w-[130px]"><span>Status</span>
+            <select value={f.status} onChange={(e) => go({ status: e.target.value, page: 1 })} className="input h-11 md:h-9">
+              <option value="">Semua</option>
+              <option value="selesai">Selesai</option>
+              <option value="void">Dibatalkan</option>
+            </select>
+          </label>
+        </div>
       </div>
 
       {/* ringkasan */}
       <div className="fade-up mb-3 grid grid-cols-2 gap-3 sm:grid-cols-3" style={{ animationDelay: '.22s' }}>
-        <div className="card p-4"><p className="label text-muted">Jumlah transaksi</p><p className="display mt-2 text-[30px] tabular">{total.toLocaleString('id-ID')}</p></div>
-        <div className="card p-4"><p className="label text-muted">Total (selesai)</p><p className="display normal-case mt-2 text-[30px] text-accent tabular">{rupiah(sum)}</p></div>
-        <div className="card col-span-2 hidden p-4 sm:col-span-1 sm:block"><p className="label text-muted">Periode</p><p className="mt-3 text-[13px] font-medium">{dateOnly(f.from)} — {dateOnly(f.to)}</p></div>
+        <div className="card col-span-2 p-4 sm:order-2 sm:col-span-1"><p className="label text-muted">Total (selesai)</p><p className="display normal-case mt-2 whitespace-nowrap text-[clamp(26px,8vw,30px)] text-accent tabular">{rupiah(sum)}</p></div>
+        <div className="card p-4 sm:order-1"><p className="label text-muted">Jumlah transaksi</p><p className="display mt-2 text-[26px] tabular sm:text-[30px]">{total.toLocaleString('id-ID')}</p></div>
+        <div className="card p-4 sm:order-3"><p className="label text-muted">Periode</p><p className="mt-2 text-[12px] font-medium leading-snug sm:mt-3 sm:text-[13px]">{dateOnly(f.from)} — {dateOnly(f.to)}</p></div>
       </div>
 
       {/* tabel (desktop) */}
@@ -145,23 +161,31 @@ export function TransactionsView({
         {rows.length === 0 && <li className="card py-12 text-center text-[12px] text-muted">Tidak ada transaksi pada filter ini.</li>}
         {rows.map((s) => (
           <li key={s.id}>
-            <button onClick={() => openDetail(s.id)} className="card flex w-full items-center justify-between gap-3 p-4 text-left">
-              <div className="min-w-0">
-                <p className="truncate font-mono text-[11px]">{s.invoice_no}</p>
-                <p className="mt-0.5 text-[11px] text-muted">{dateOnly(s.created_at)} · {timeOnly(s.created_at)} · {s.cashier_name}</p>
-                <p className="mt-0.5 text-[11px] text-muted">{s.item_count} item · {METHOD_LABEL[s.payment_method]}</p>
+            <button
+              onClick={() => openDetail(s.id)}
+              className={`card flex w-full items-center gap-3 p-4 text-left transition active:scale-[0.99] ${loadingId === s.id ? 'opacity-60' : ''}`}
+            >
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center justify-between gap-3">
+                  <p className="truncate font-mono text-[12px] font-medium">{s.invoice_no}</p>
+                  <p className={`shrink-0 text-[15px] font-semibold tabular ${s.status === 'void' ? 'text-muted line-through' : ''}`}>{rupiah(s.total)}</p>
+                </div>
+                <p className="mt-1 truncate text-[12px] text-muted">{dateOnly(s.created_at)} · {timeOnly(s.created_at)} · {s.cashier_name}</p>
+                <div className="mt-2 flex items-center justify-between gap-3">
+                  <p className="truncate text-[12px] text-ink-2">{s.item_count} item · {METHOD_LABEL[s.payment_method]}</p>
+                  <span className={`chip shrink-0 ${s.status === 'void' ? 'bg-accent/12 text-accent' : 'bg-good/12 text-good'}`}>
+                    {loadingId === s.id ? 'memuat…' : s.status === 'void' ? '✕ void' : '✓ selesai'}
+                  </span>
+                </div>
               </div>
-              <div className="text-right">
-                <p className={`text-[14px] font-semibold tabular ${s.status === 'void' ? 'text-muted line-through' : ''}`}>{rupiah(s.total)}</p>
-                {s.status === 'void' && <span className="chip mt-1 bg-accent/12 text-accent">void</span>}
-              </div>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-muted" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
             </button>
           </li>
         ))}
       </ul>
 
       {pages > 1 && (
-        <div className="mt-4 flex items-center justify-between text-[12px]">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-[12px]">
           <span className="text-muted">Halaman {page} dari {pages}</span>
           <div className="flex gap-2">
             <button disabled={page <= 1} onClick={() => go({ page: page - 1 })} className="btn btn-sm btn-ghost">← sebelumnya</button>

@@ -40,11 +40,11 @@ export function SettingsView({ initial }: { initial: StoreSettings }) {
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_380px]">
-      <form onSubmit={save} className="card fade-up grid grid-cols-1 gap-4 p-5 sm:grid-cols-2 sm:p-7" style={{ animationDelay: '.15s' }}>
-        <label className="field sm:col-span-2"><span>Nama toko</span>
+      <form onSubmit={save} className="card fade-up grid grid-cols-2 gap-4 p-4 sm:p-7" style={{ animationDelay: '.15s' }}>
+        <label className="field col-span-2"><span>Nama toko</span>
           <input value={s.store_name} onChange={(e) => setS({ ...s, store_name: e.target.value })} required className="input" />
         </label>
-        <label className="field sm:col-span-2"><span>Alamat</span>
+        <label className="field col-span-2"><span>Alamat</span>
           <input value={s.address} onChange={(e) => setS({ ...s, address: e.target.value })} className="input" />
         </label>
         <label className="field"><span>Telepon</span>
@@ -53,12 +53,12 @@ export function SettingsView({ initial }: { initial: StoreSettings }) {
         <label className="field"><span>PPN / pajak (%)</span>
           <input type="number" min={0} max={100} step="0.5" value={s.tax_rate} onChange={(e) => setS({ ...s, tax_rate: Number(e.target.value) })} className="input tabular" />
         </label>
-        <label className="field sm:col-span-2"><span>Pesan di bawah struk</span>
+        <label className="field col-span-2"><span>Pesan di bawah struk</span>
           <textarea value={s.receipt_footer} onChange={(e) => setS({ ...s, receipt_footer: e.target.value })} className="input" maxLength={200} />
         </label>
-        <div className="flex items-center justify-between gap-3 sm:col-span-2">
+        <div className="col-span-2 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[11px] text-muted">Pajak diterapkan pada transaksi baru. Transaksi lama tidak berubah.</p>
-          <button disabled={busy} className="btn btn-accent btn-lg">{busy ? 'menyimpan…' : 'simpan pengaturan'}</button>
+          <button disabled={busy} className="btn btn-accent btn-lg w-full sm:w-auto">{busy ? 'menyimpan…' : 'simpan pengaturan'}</button>
         </div>
       </form>
       <div className="fade-up" style={{ animationDelay: '.25s' }}>

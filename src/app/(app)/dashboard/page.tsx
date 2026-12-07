@@ -35,7 +35,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
     { label: 'Pendapatan', value: rupiah(d.kpi.revenue), cur: d.kpi.revenue, prev: d.prev.revenue, big: true },
     { label: 'Transaksi', value: num(d.kpi.orders), cur: d.kpi.orders, prev: d.prev.orders },
     { label: 'Barang terjual', value: num(d.kpi.items), cur: d.kpi.items, prev: d.prev.items },
-    { label: 'Laba kotor', value: rupiah(d.kpi.profit), cur: d.kpi.profit, prev: d.prev.profit },
+    { label: 'Laba kotor', value: rupiah(d.kpi.profit), cur: d.kpi.profit, prev: d.prev.profit, big: true },
   ];
 
   return (
@@ -45,12 +45,13 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         lines={['Ringkasan', 'Penjualan']}
         accent={range.accent}
         right={
-          <div className="pill flex gap-1 p-1">
+          <div className="pill grid grid-cols-3 gap-1 p-1 sm:flex">
             {RANGES.map((r) => (
               <Link
                 key={r.v}
                 href={`/dashboard?range=${r.v}`}
-                className={`rounded-lg px-3 py-1.5 text-[11px] font-semibold transition ${r.v === days ? 'bg-ink text-white' : 'hover:bg-black/5'}`}
+                aria-current={r.v === days ? 'page' : undefined}
+                className={`rounded-lg px-3 py-2.5 text-center text-[12px] font-semibold transition sm:py-1.5 sm:text-[11px] ${r.v === days ? 'bg-ink text-white' : 'hover:bg-black/5'}`}
               >
                 {r.label}
               </Link>
@@ -61,10 +62,14 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {kpis.map((k, i) => (
-          <div key={k.label} className="card fade-up flex flex-col justify-between gap-6 p-4 sm:p-5" style={{ animationDelay: `${0.1 + i * 0.06}s` }}>
+          <div
+            key={k.label}
+            className={`card fade-up flex flex-col justify-between gap-4 p-4 sm:gap-6 sm:p-5 ${k.big ? 'col-span-2 sm:col-span-1' : ''}`}
+            style={{ animationDelay: `${0.1 + i * 0.06}s` }}
+          >
             <p className="label text-muted">{k.label}</p>
             <div>
-              <p className="display normal-case whitespace-nowrap text-[clamp(20px,5.2vw,30px)] tabular lg:text-[clamp(22px,2.5vw,40px)]">{k.value}</p>
+              <p className={`display normal-case whitespace-nowrap tabular lg:text-[clamp(22px,2.5vw,40px)] ${k.big ? 'text-[clamp(30px,9vw,36px)] sm:text-[clamp(20px,4.4vw,30px)]' : 'text-[28px] sm:text-[clamp(20px,4.4vw,30px)]'}`}>{k.value}</p>
               <div className="mt-2"><Delta cur={k.cur} prev={k.prev} /></div>
             </div>
           </div>
@@ -76,7 +81,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           {days === 1 ? (
             <div className="flex h-[220px] flex-col items-start justify-end">
               <p className="label text-muted">rata-rata per transaksi</p>
-              <p className="display normal-case mt-1 text-[48px] text-accent tabular">{rupiah(d.kpi.avg)}</p>
+              <p className="display normal-case mt-1 text-[clamp(34px,10vw,48px)] text-accent tabular">{rupiah(d.kpi.avg)}</p>
               <p className="mt-2 text-[12px] text-muted">Pilih 7 atau 30 hari untuk melihat tren harian.</p>
             </div>
           ) : (
@@ -139,7 +144,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           title="Stok menipis"
           className="lg:col-span-3"
           delay={0.54}
-          action={<Link href="/produk?stok=menipis" className="text-[11px] font-semibold text-accent">kelola →</Link>}
+          action={<Link href="/produk?stok=menipis" className="-my-2 py-2 text-[12px] font-semibold text-accent sm:text-[11px]">kelola →</Link>}
         >
           {d.lowStock.length === 0 ? (
             <p className="py-6 text-center text-[12px] text-muted">Semua stok aman 👌</p>
@@ -167,7 +172,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           title="Transaksi terbaru"
           className="lg:col-span-5"
           delay={0.66}
-          action={<Link href="/transaksi" className="text-[11px] font-semibold text-accent">semua →</Link>}
+          action={<Link href="/transaksi" className="-my-2 py-2 text-[12px] font-semibold text-accent sm:text-[11px]">semua →</Link>}
         >
           <ul className="divide-y divide-line">
             {d.recent.map((s) => (

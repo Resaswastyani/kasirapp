@@ -154,10 +154,10 @@ export function CartDrawer() {
                             <p className="mt-1 text-[12px] tabular">{rupiah(l.product.price)}</p>
                           </div>
                           <div className="flex flex-col items-end gap-1.5">
-                            <div className="flex items-center rounded-lg bg-white/70">
-                              <button onClick={() => cart.setQty(l.product.id, l.qty - 1)} className="h-7 w-7 text-[15px] transition hover:text-accent" aria-label="Kurangi">−</button>
+                            <div className="flex items-center rounded-xl bg-white/70 sm:rounded-lg">
+                              <button onClick={() => cart.setQty(l.product.id, l.qty - 1)} className="h-9 w-9 text-[16px] transition hover:text-accent sm:h-7 sm:w-7 sm:text-[15px]" aria-label="Kurangi">−</button>
                               <span className="w-6 text-center text-[12px] font-semibold tabular">{l.qty}</span>
-                              <button onClick={() => cart.setQty(l.product.id, l.qty + 1)} className="h-7 w-7 text-[15px] transition hover:text-accent" aria-label="Tambah">+</button>
+                              <button onClick={() => cart.setQty(l.product.id, l.qty + 1)} className="h-9 w-9 text-[16px] transition hover:text-accent sm:h-7 sm:w-7 sm:text-[15px]" aria-label="Tambah">+</button>
                             </div>
                             <p className="text-[12px] font-semibold tabular">{rupiah(l.qty * l.product.price)}</p>
                           </div>
@@ -169,7 +169,7 @@ export function CartDrawer() {
 
                 {cart.lines.length > 0 && (
                   <div className="py-4">
-                    <button onClick={() => setExtra((v) => !v)} className="label flex w-full items-center justify-between py-1 text-ink">
+                    <button onClick={() => setExtra((v) => !v)} className="label flex w-full items-center justify-between py-2.5 text-ink sm:py-1">
                       pelanggan, diskon & catatan
                       <span className={`text-[14px] font-normal transition-transform duration-300 ${extra ? 'rotate-45' : ''}`}>+</span>
                     </button>

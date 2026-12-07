@@ -85,22 +85,22 @@ export function ProductsView({
         <Stat label="Stok menipis" value={String(low)} accent={low > 0} />
       </div>
 
-      <div className="card fade-up mb-3 flex flex-wrap items-end gap-3 p-4" style={{ animationDelay: '.2s' }}>
-        <label className="field min-w-[200px] flex-1"><span>Cari</span>
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Nama, SKU, merek…" className="input h-9" />
+      <div className="card fade-up mb-3 flex flex-wrap items-end gap-3 p-3 sm:p-4" style={{ animationDelay: '.2s' }}>
+        <label className="field min-w-[200px] flex-1 basis-full sm:basis-auto"><span>Cari</span>
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Nama, SKU, merek…" className="input h-11 sm:h-9" />
         </label>
-        <label className="field w-[160px]"><span>Kategori</span>
-          <select value={cat} onChange={(e) => setCat(e.target.value)} className="input h-9">
+        <label className="field w-full sm:w-[160px]"><span>Kategori</span>
+          <select value={cat} onChange={(e) => setCat(e.target.value)} className="input h-11 sm:h-9">
             <option value="">Semua</option>
             {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
           </select>
         </label>
-        <div className="flex flex-wrap gap-1 pb-0.5">
+        <div className="grid w-full grid-cols-4 gap-1 rounded-xl bg-black/[0.04] p-1 sm:flex sm:w-auto sm:bg-transparent sm:p-0 sm:pb-0.5" role="radiogroup" aria-label="Filter stok">
           {([['', 'semua'], ['low', 'menipis'], ['out', 'habis'], ['archived', 'arsip']] as const).map(([v, l]) => (
-            <button key={v} onClick={() => setStock(v)} className={`btn btn-sm ${stock === v ? 'btn-ink' : 'btn-ghost'}`}>{l}</button>
+            <button key={v} role="radio" aria-checked={stock === v} onClick={() => setStock(v)} className={`btn btn-sm px-2 ${stock === v ? 'btn-ink' : 'btn-ghost max-sm:bg-transparent'}`}>{l}</button>
           ))}
         </div>
-        <div className="ml-auto flex gap-2">
+        <div className="grid w-full grid-cols-2 gap-2 sm:ml-auto sm:flex sm:w-auto">
           <button onClick={() => showLabels(list)} disabled={!list.length} className="btn btn-line">cetak label ({list.length})</button>
           <button onClick={() => setEditing('new')} className="btn btn-accent">+ tambah produk</button>
         </div>
@@ -115,40 +115,39 @@ export function ProductsView({
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: Math.min(i, 18) * 0.025, type: 'spring', stiffness: 300, damping: 30 }}
-            className={`card group flex gap-3 p-3 transition ${busyId === p.id ? 'opacity-50' : ''}`}
+            className={`card group flex flex-col p-3 transition ${busyId === p.id ? 'opacity-50' : ''}`}
           >
-            <button onClick={() => setEditing(p)} className="grid h-24 w-24 shrink-0 place-items-center rounded-xl bg-canvas transition group-hover:bg-panel">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.image || '/brand/mark.svg'} alt="" className="h-20 w-20 object-contain transition-transform duration-500 group-hover:scale-105" />
-            </button>
-            <div className="flex min-w-0 flex-1 flex-col">
-              <div className="flex items-start justify-between gap-2">
-                <div className="min-w-0">
-                  <p className="truncate text-[13px] font-semibold leading-tight">{p.name}</p>
-                  <p className="flex min-w-0 items-center gap-1.5 text-[11px] text-muted">
-                    <BrandBadge brand={p.brand} size={14} />
-                    <span className="truncate">{p.brand || '—'} · {p.category ?? '—'} · <span className="font-mono">{p.sku}</span></span>
-                  </p>
-                </div>
-                <div className="flex shrink-0 gap-3">
-                  <button onClick={() => showLabels([p])} className="text-[11px] font-semibold text-muted transition hover:text-accent">label</button>
-                  <button onClick={() => setEditing(p)} className="text-[11px] font-semibold text-muted transition hover:text-accent">ubah</button>
-                </div>
+            <div className="flex gap-3">
+              <button onClick={() => setEditing(p)} aria-label={`Ubah ${p.name}`} className="grid h-20 w-20 shrink-0 place-items-center rounded-xl bg-canvas transition group-hover:bg-panel sm:h-24 sm:w-24">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={p.image || '/brand/mark.svg'} alt="" className="h-[84%] w-[84%] object-contain transition-transform duration-500 group-hover:scale-105" />
+              </button>
+              <div className="flex min-w-0 flex-1 flex-col justify-center">
+                <p className="truncate text-[14px] font-semibold leading-tight sm:text-[13px]">{p.name}</p>
+                <p className="mt-1 flex min-w-0 items-center gap-1.5 text-[12px] text-muted sm:text-[11px]">
+                  <BrandBadge brand={p.brand} size={14} />
+                  <span className="truncate">{p.brand || '—'} · {p.category ?? '—'}</span>
+                </p>
+                <p className="mt-0.5 truncate font-mono text-[11px] text-muted">{p.sku}</p>
+                <p className="mt-1.5 text-[15px] font-semibold tabular sm:text-[14px]">{rupiah(p.price)}</p>
               </div>
-              <p className="mt-1 text-[14px] font-semibold tabular">{rupiah(p.price)}</p>
-              <div className="mt-auto flex items-center justify-between gap-2 pt-2">
-                {p.is_active ? (
-                  <div className="flex items-center rounded-lg bg-white/70">
-                    <button disabled={p.stock <= 0 || busyId === p.id} onClick={() => patch(p, { stock: p.stock - 1 }, `Stok ${p.name}: ${p.stock - 1}`)} className="h-7 w-7 text-[14px] disabled:opacity-30" aria-label="Kurangi stok">−</button>
-                    <span className={`min-w-10 text-center text-[11px] font-semibold tabular ${p.stock === 0 ? 'text-accent' : p.stock <= 5 ? 'text-accent/80' : ''}`}>
-                      {p.stock === 0 ? 'habis' : `${p.stock} pcs`}
-                    </span>
-                    <button disabled={busyId === p.id} onClick={() => patch(p, { stock: p.stock + 1 }, `Stok ${p.name}: ${p.stock + 1}`)} className="h-7 w-7 text-[14px]" aria-label="Tambah stok">+</button>
-                  </div>
-                ) : (
-                  <button onClick={() => patch(p, { is_active: true }, `${p.name} diaktifkan kembali`)} className="btn btn-sm btn-ghost">aktifkan lagi</button>
-                )}
-                <button onClick={() => remove(p)} className="text-[11px] text-muted transition hover:text-accent">{p.is_active ? 'hapus' : ''}</button>
+            </div>
+            <div className="mt-3 flex items-center gap-2 border-t border-line pt-3">
+              {p.is_active ? (
+                <div className="flex items-center rounded-xl bg-white/70">
+                  <button disabled={p.stock <= 0 || busyId === p.id} onClick={() => patch(p, { stock: p.stock - 1 }, `Stok ${p.name}: ${p.stock - 1}`)} className="grid h-9 w-9 place-items-center rounded-xl text-[16px] transition hover:bg-black/5 disabled:opacity-30 sm:h-8 sm:w-8" aria-label="Kurangi stok">−</button>
+                  <span className={`min-w-12 text-center text-[12px] font-semibold tabular ${p.stock === 0 ? 'text-accent' : p.stock <= 5 ? 'text-accent/80' : ''}`}>
+                    {p.stock === 0 ? 'habis' : `${p.stock} pcs`}
+                  </span>
+                  <button disabled={busyId === p.id} onClick={() => patch(p, { stock: p.stock + 1 }, `Stok ${p.name}: ${p.stock + 1}`)} className="grid h-9 w-9 place-items-center rounded-xl text-[16px] transition hover:bg-black/5 sm:h-8 sm:w-8" aria-label="Tambah stok">+</button>
+                </div>
+              ) : (
+                <button onClick={() => patch(p, { is_active: true }, `${p.name} diaktifkan kembali`)} className="btn btn-sm btn-ghost">aktifkan lagi</button>
+              )}
+              <div className="ml-auto flex items-center gap-0.5">
+                <ActionButton label="Cetak label" onClick={() => showLabels([p])} d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9zM7.5 7.5h.01" />
+                <ActionButton label="Ubah" onClick={() => setEditing(p)} d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4" />
+                {p.is_active && <ActionButton label="Hapus" danger onClick={() => remove(p)} d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />}
               </div>
             </div>
           </motion.div>
@@ -168,6 +167,21 @@ export function ProductsView({
       />
       <LabelModal open={labelOpen && labels.length > 0} onClose={() => setLabelOpen(false)} products={labels} />
     </div>
+  );
+}
+
+function ActionButton({ label, d, onClick, danger }: { label: string; d: string; onClick: () => void; danger?: boolean }) {
+  return (
+    <button
+      onClick={onClick}
+      aria-label={label}
+      title={label}
+      className={`grid h-9 w-9 place-items-center rounded-xl text-ink-2 transition sm:h-8 sm:w-8 ${danger ? 'hover:bg-accent/10 hover:text-accent' : 'hover:bg-black/5 hover:text-ink'}`}
+    >
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d={d} />
+      </svg>
+    </button>
   );
 }
 

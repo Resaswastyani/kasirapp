@@ -28,7 +28,7 @@ export function PageHeader({
     <header className="mb-8 flex flex-col gap-5 sm:mb-10 lg:flex-row lg:items-end lg:justify-between">
       <div>
         <p className="label fade-up mb-3 text-muted">{eyebrow}</p>
-        <RevealTitle lines={lines} accent={accent} className="text-[13vw] sm:text-[64px] lg:text-[84px]" />
+        <RevealTitle lines={lines} accent={accent} className="text-[clamp(38px,10vw,56px)] sm:text-[64px] lg:text-[84px]" />
       </div>
       {right && <div className="fade-up" style={{ animationDelay: '.25s' }}>{right}</div>}
     </header>

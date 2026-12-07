@@ -37,11 +37,14 @@ type Props = {
   dim: boolean;
   searchRef: React.RefObject<HTMLInputElement | null>;
   /** tombol filter + pilihan tampilan, ditaruh di ujung kanan toolbar */
+  /** tombol scan + filter (di mobile tampil di samping kolom cari) */
   tools: React.ReactNode;
+  /** pilihan tampilan daftar/kanvas */
+  viewTools: React.ReactNode;
 };
 
 export function ProductList({
-  products, total, query, setQuery, onSubmitQuery, groupBy, setGroupBy, onOpen, onLabel, onReset, hiddenId, dim, searchRef, tools,
+  products, total, query, setQuery, onSubmitQuery, groupBy, setGroupBy, onOpen, onLabel, onReset, hiddenId, dim, searchRef, tools, viewTools,
 }: Props) {
   const cart = useCart();
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -131,7 +134,7 @@ export function ProductList({
         <header className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="label fade-up mb-3 text-muted">Kasir · {total} barang</p>
-            <RevealTitle lines={['Pilih']} accent="barang" className="text-[13vw] sm:text-[64px] lg:text-[84px]" />
+            <RevealTitle lines={['Pilih']} accent="barang" className="text-[clamp(44px,11vw,56px)] sm:text-[64px] lg:text-[84px]" />
           </div>
           <p className="fade-up max-w-[340px] text-[11px] leading-relaxed text-muted" style={{ animationDelay: '.25s' }}>
             Klik barang untuk melihat detail, tekan <b className="text-ink">+</b> untuk langsung memasukkan ke keranjang.
@@ -148,7 +151,7 @@ export function ProductList({
             transition={{ duration: 0.8, ease: EASE_EXPO, delay: 0.2 }}
           >
             <div className="flex flex-wrap items-center gap-2">
-              <label className="relative flex h-10 min-w-0 flex-1 basis-full items-center sm:basis-[220px]">
+              <label className="relative flex h-10 min-w-0 flex-1 items-center sm:basis-[220px]">
                 <svg className="pointer-events-none absolute left-3 text-muted" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
                   <circle cx="7" cy="7" r="5.2" />
                   <path d="m11 11 3.5 3.5" />
@@ -166,10 +169,10 @@ export function ProductList({
                   }}
                   placeholder="Cari nama, merek, warna, atau SKU…"
                   aria-label="Cari barang"
-                  className="h-full w-full rounded-xl bg-white/70 pl-9 pr-16 text-[13px] outline-none transition placeholder:text-muted/80 focus:bg-white focus:ring-2 focus:ring-accent/30"
+                  className="h-full w-full rounded-xl bg-white/70 pl-9 pr-16 text-[16px] outline-none sm:text-[13px] transition placeholder:text-muted/80 focus:bg-white focus:ring-2 focus:ring-accent/30"
                 />
                 {query ? (
-                  <button onClick={() => setQuery('')} className="absolute right-2 rounded-md px-2 py-1 text-[11px] font-semibold text-muted hover:text-accent">
+                  <button onClick={() => setQuery('')} className="absolute right-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold text-muted hover:text-accent">
                     hapus
                   </button>
                 ) : (
@@ -177,6 +180,9 @@ export function ProductList({
                 )}
               </label>
 
+              <div className="flex items-center gap-1.5 sm:order-last sm:ml-auto">{tools}</div>
+
+              <div className="flex basis-full items-center justify-between gap-2 sm:contents">
               <div className="flex items-center gap-1 rounded-xl bg-black/[0.04] p-1" role="radiogroup" aria-label="Kelompokkan menurut">
                 {GROUP_BY.map((g) => (
                   <button
@@ -184,7 +190,7 @@ export function ProductList({
                     role="radio"
                     aria-checked={groupBy === g.v}
                     onClick={() => setGroupBy(g.v)}
-                    className="relative rounded-lg px-2 py-1.5 text-[11px] font-semibold sm:px-2.5"
+                    className="relative rounded-lg px-2.5 py-2 text-[11px] font-semibold sm:py-1.5"
                   >
                     {groupBy === g.v && (
                       <motion.span layoutId="group-by" className="absolute inset-0 rounded-lg bg-white shadow-sm" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />
@@ -193,7 +199,8 @@ export function ProductList({
                   </button>
                 ))}
               </div>
-              <div className="ml-auto flex items-center gap-1.5">{tools}</div>
+              <div className="sm:order-last">{viewTools}</div>
+              </div>
             </div>
 
             {groups.length > 1 && (
@@ -202,7 +209,7 @@ export function ProductList({
                   <button
                     key={g.id}
                     onClick={() => jump(g.id)}
-                    className={`shrink-0 rounded-full px-3 py-1 text-[11px] font-semibold transition ${
+                    className={`shrink-0 rounded-full px-3.5 py-2 text-[11px] font-semibold transition sm:px-3 sm:py-1 ${
                       active === g.id ? 'bg-ink text-white' : 'bg-white/50 text-ink-2 hover:bg-white'
                     }`}
                   >

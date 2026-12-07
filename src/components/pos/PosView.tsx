@@ -102,7 +102,7 @@ export function PosView({ products }: { products: Product[] }) {
   const filterButton = (compact: boolean) => (
     <button
       onClick={() => setFilterOpen(true)}
-      className={`btn btn-accent gap-2 rounded-[10px] text-[11px] ${compact ? 'h-9 px-3' : 'h-9 px-4'}`}
+      className={`btn btn-accent gap-2 rounded-[10px] text-[11px] ${compact ? 'h-10 px-3 sm:h-9' : 'h-10 px-4 sm:h-9'}`}
       aria-label="Filter"
     >
       <svg width="12" height="10" viewBox="0 0 12 10" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
@@ -118,7 +118,7 @@ export function PosView({ products }: { products: Product[] }) {
   const scanButton = (
     <button
       onClick={() => cart.setScanOpen(true)}
-      className="btn btn-ink h-9 gap-2 rounded-[10px] px-3 text-[11px]"
+      className="btn btn-ink h-10 gap-2 rounded-[10px] px-3 text-[11px] sm:h-9"
       aria-label="Scan barcode atau QR"
       title="Scan barcode / QR atau ketik SKU"
     >
@@ -130,7 +130,7 @@ export function PosView({ products }: { products: Product[] }) {
   const viewToggle = (
     <div className="flex items-center gap-0.5 rounded-[10px] bg-black/[0.05] p-1" role="radiogroup" aria-label="Tampilan">
       {(['list', 'canvas'] as const).map((v) => (
-        <button key={v} role="radio" aria-checked={view === v} aria-label={v === 'list' ? 'Tampilan daftar' : 'Tampilan kanvas'} onClick={() => setView(v)} className="relative rounded-md px-2.5 py-1.5 text-[11px] font-semibold">
+        <button key={v} role="radio" aria-checked={view === v} aria-label={v === 'list' ? 'Tampilan daftar' : 'Tampilan kanvas'} onClick={() => setView(v)} className="relative flex h-8 items-center rounded-md px-3 text-[11px] font-semibold sm:h-7 sm:px-2.5">
           {view === v && <motion.span layoutId="pos-view" className="absolute inset-0 rounded-md bg-ink" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
           <span className={`relative flex items-center gap-1.5 ${view === v ? 'text-white' : 'text-ink-2'}`}>
             {v === 'list' ? (
@@ -176,9 +176,9 @@ export function PosView({ products }: { products: Product[] }) {
                 <>
                   {scanButton}
                   {filterButton(true)}
-                  {viewToggle}
                 </>
               }
+              viewTools={viewToggle}
             />
           </motion.div>
         )}

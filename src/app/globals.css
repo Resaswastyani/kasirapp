@@ -294,6 +294,30 @@ select.input {
   background: rgb(255 255 255 / 0.45);
 }
 
+/* Layar sentuh: target ketuk minimal ±36px agar nyaman di jari */
+@media (pointer: coarse) {
+  .btn {
+    height: 40px;
+  }
+  .btn-sm {
+    height: 34px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+  .btn-lg {
+    height: 48px;
+  }
+  .input {
+    height: 44px;
+  }
+}
+/* iOS memperbesar halaman bila font kolom isian < 16px; cegah di layar kecil */
+@media (max-width: 639px) {
+  .input {
+    font-size: 16px;
+  }
+}
+
 }
 
 /* Kanvas kasir */

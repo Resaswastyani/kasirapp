@@ -54,7 +54,7 @@ export function UsersView({ users, meId, manageable }: { users: UserRow[]; meId:
         ))}
       </div>
 
-      <div className="fade-up mb-3 flex items-center justify-between" style={{ animationDelay: '.2s' }}>
+      <div className="fade-up mb-3 flex items-center justify-between gap-3" style={{ animationDelay: '.2s' }}>
         <h2 className="label">Semua akun</h2>
         {manageable.length > 0 && <button onClick={() => setEdit('new')} className="btn btn-accent">+ tambah pengguna</button>}
       </div>
@@ -68,30 +68,32 @@ export function UsersView({ users, meId, manageable }: { users: UserRow[]; meId:
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.25 + i * 0.04, type: 'spring', stiffness: 300, damping: 30 }}
-              className={`card flex items-center gap-3 p-4 ${u.is_active ? '' : 'opacity-55'}`}
+              className={`card flex flex-col p-4 ${u.is_active ? '' : 'opacity-55'}`}
             >
+              <div className="flex items-center gap-3">
               <div className={`grid h-12 w-12 shrink-0 place-items-center rounded-full text-[13px] font-bold ${u.role === 'kasir' ? 'bg-accent text-white' : 'bg-ink text-white'}`}>
                 {initials(u.name)}
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
-                  <p className="truncate text-[13px] font-semibold">{u.name}</p>
+                  <p className="truncate text-[14px] font-semibold sm:text-[13px]">{u.name}</p>
                   {u.id === meId && <span className="text-[10px] text-muted">(anda)</span>}
                 </div>
-                <p className="truncate text-[11px] text-muted">@{u.username} · login {relative(u.last_login_at)}</p>
+                <p className="truncate text-[12px] text-muted sm:text-[11px]">@{u.username} · login {relative(u.last_login_at)}</p>
                 <div className="mt-1.5 flex items-center gap-1.5">
                   <span className={`chip ${ROLE_TONE[u.role]}`}>{ROLE_LABEL[u.role]}</span>
                   {!u.is_active && <span className="chip bg-accent/12 text-accent">nonaktif</span>}
                 </div>
               </div>
+              </div>
               {canEdit && (
-                <div className="flex flex-col items-end gap-1">
-                  <button onClick={() => setEdit(u)} className="text-[11px] font-semibold transition hover:text-accent">ubah</button>
+                <div className="mt-3 flex items-center justify-end gap-1.5 border-t border-line pt-3">
                   {u.id !== meId && (
-                    <button onClick={() => toggle(u)} className="text-[11px] text-muted transition hover:text-accent">
+                    <button onClick={() => toggle(u)} className={`btn btn-sm ${u.is_active ? 'text-muted hover:bg-accent/10 hover:text-accent' : 'btn-ghost'}`}>
                       {u.is_active ? 'nonaktifkan' : 'aktifkan'}
                     </button>
                   )}
+                  <button onClick={() => setEdit(u)} className="btn btn-sm btn-ghost">ubah</button>
                 </div>
               )}
             </motion.div>
