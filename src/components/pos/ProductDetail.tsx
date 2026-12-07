@@ -327,7 +327,7 @@ export function ProductDetail({
               <button
                 onClick={addToCart}
                 disabled={maxQty <= 0}
-                className="btn btn-accent btn-lg min-w-[230px] justify-between gap-6"
+                className="btn btn-accent btn-lg min-w-0 justify-between gap-3 max-sm:px-4 sm:min-w-[230px] sm:gap-6"
               >
                 <span className="tabular">{rupiah(product.price * (maxQty > 0 ? qty : 1))}</span>
                 <AnimatePresence mode="wait" initial={false}>

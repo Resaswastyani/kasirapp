@@ -127,7 +127,7 @@ export function ProductList({
         className="relative mx-auto w-full max-w-[1440px] px-4 pb-40 pt-20 transition-[opacity,filter] duration-700 ease-[cubic-bezier(.16,1,.3,1)] sm:px-8 sm:pt-24 lg:px-12"
         style={{ opacity: dim ? 0.22 : 1, filter: dim ? 'grayscale(1) brightness(1.15)' : 'none' }}
       >
-        <div className="absolute left-4 top-4 w-[92px] sm:left-8 sm:top-6 lg:left-12">
+        <div className="absolute left-4 top-4 z-20 w-[92px] sm:left-8 sm:top-6 lg:left-12">
           <Logo tagline={false} />
         </div>
 
